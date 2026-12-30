@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d1053">
+  <meta name="description" content="Peça seu açaí no Ed Conceptt pelo WhatsApp. Janga, Paulista - PE.">
+  <title>Ed Conceptt | Açaí no Janga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ed Conceptt - início">
+      <img src="imagens/logo.png" alt="Ed Conceptt">
+      <span><strong>ED</strong> CONCEPTT</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#combos">Combos</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="top-order" href="#montar">Pedir agora</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">AÇAÍ NO JANGA, PAULISTA-PE</p>
+        <h1>Seu açaí do<br><span>seu jeito.</span></h1>
+        <p class="hero-text">Monte sua tigela, escolha os complementos e peça direto pelo WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#montar">Montar meu açaí</a>
+          <a class="button button-ghost" href="#cardapio">Ver cardápio</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <span class="bubble bubble-one"></span>
+        <span class="bubble bubble-two"></span>
+        <img src="imagens/acai.jpg" alt="Tigela de açaí">
+        <div class="status-pill" id="status">Verificando horário</div>
+      </div>
+    </section>
+
+    <section class="best-sellers section" aria-labelledby="mais-pedidos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">O MAIS PEDIDO</p>
+          <h2 id="mais-pedidos">Açaí Clássico</h2>
+        </div>
+      </div>
+      <div class="quick-grid" id="maisPedidos"></div>
+    </section>
+
+    <section class="menu-section section" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MONTE COMO QUISER</p>
+          <h2 id="cardapio-titulo">Cardápio</h2>
+        </div>
+      </div>
+      <div class="menu-layout">
+        <form class="builder" id="montar">
+          <div class="builder-step">
+            <h3><span>1</span> Escolha o tamanho</h3>
+            <div class="choice-grid" id="tamanhos"></div>
+          </div>
+          <div class="builder-step">
+            <h3><span>2</span> Complementos</h3>
+            <div class="choice-grid choice-grid-check" id="acompanhamentos"></div>
+          </div>
+          <div class="builder-step">
+            <h3><span>3</span> Frutas <small id="limite-frutas"></small></h3>
+            <div class="choice-grid choice-grid-check" id="frutas"></div>
+          </div>
+          <div class="builder-step">
+            <h3><span>4</span> Caldas e adicionais <small id="preco-adicional"></small></h3>
+            <div class="choice-grid choice-grid-check" id="adicionais"></div>
+          </div>
+          <button class="button add-button" type="submit">
+            Adicionar ao pedido
+            <strong id="parcial">R$ 0,00</strong>
+          </button>
+        </form>
+
+        <aside class="cart" id="carrinho" aria-labelledby="pedido-titulo">
+          <div class="cart-head">
+            <h2 id="pedido-titulo">Seu pedido</h2>
+            <span id="cart-count">0 itens</span>
+          </div>
+          <div id="itens" aria-live="polite"></div>
+          <div class="cart-total">
+            <span>Total dos produtos</span>
+            <strong id="subtotal">R$ 0,00</strong>
+          </div>
+          <form id="entrega" novalidate>
+            <fieldset>
+              <legend>Como receber?</legend>
+              <div class="delivery-options">
+                <label><input type="radio" name="modalidade" value="Entrega" checked><span>Entrega</span></label>
+                <label><input type="radio" name="modalidade" value="Retirada"><span>Retirar</span></label>
+              </div>
+            </fieldset>
+            <label>Seu nome<input name="nome" placeholder="Ex: Maria" autocomplete="name" required></label>
+            <div id="address-fields">
+              <label>Endereço completo<input name="endereco" placeholder="Rua, número e bairro" autocomplete="street-address"></label>
+              <label>Ponto de referência<input name="referencia" placeholder="Opcional"></label>
+            </div>
+            <label>Pagamento
+              <select name="pagamento" id="pagamento">
+                <option>Pix</option>
+                <option>Dinheiro</option>
+              </select>
+            </label>
+            <label id="troco-field" hidden>Troco para quanto?<input name="troco" inputmode="decimal" placeholder="Ex: R$ 50,00"></label>
+            <label>Observações<textarea name="obs" rows="2" placeholder="Algo que devemos saber?"></textarea></label>
+            <p class="delivery-note" id="delivery-note"></p>
+            <button class="button whatsapp-button" type="submit">
+              Enviar pedido no WhatsApp
+            </button>
+            <p id="aviso" class="form-alert" role="alert"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section class="combos section" id="combos" aria-labelledby="combos-titulo">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ESCOLHAS PRONTAS</p>
+          <h2 id="combos-titulo">Combos</h2>
+        </div>
+      </div>
+      <div class="combo-grid" id="combosGrid">
+        <p class="empty-combos">Os combos serão publicados quando os preços forem confirmados.</p>
+      </div>
+    </section>
+
+    <section class="location section" id="localizacao" aria-labelledby="localizacao-titulo">
+      <div class="location-info">
+        <p class="eyebrow">VENHA NOS VISITAR</p>
+        <h2 id="localizacao-titulo">Como chegar</h2>
+        <div class="info-row"><span>Endereço</span><strong id="loja-endereco"></strong></div>
+        <div class="info-row"><span>Horário</span><strong id="loja-horario"></strong></div>
+        <div class="info-row"><span>Entrega</span><strong id="loja-entrega"></strong></div>
+        <a class="button button-primary" id="map-link" target="_blank" rel="noopener">Abrir no mapa</a>
+      </div>
+      <div class="location-card" aria-label="Contato">
+        <p class="eyebrow">CONTATO</p>
+        <h2>Fale com a gente</h2>
+        <a id="whatsapp-link" class="contact-link" target="_blank" rel="noopener"></a>
+        <a id="instagram-link" class="contact-link" target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio">
+      <img src="imagens/logo.png" alt="">
+      <span><strong>ED</strong> CONCEPTT</span>
+    </a>
+    <p>Açaí no Janga, Paulista - PE</p>
+  </footer>
+
+  <a class="floating-whatsapp" id="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <span class="wa-icon">WA</span>
+    <span>Pedir no WhatsApp</span>
+  </a>
+
+  <script src="cardapio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
